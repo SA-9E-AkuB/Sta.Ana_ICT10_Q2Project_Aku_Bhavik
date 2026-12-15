@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- the encoding and the viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q2 Showcase - Meet the Creator</title>
+
+    <!-- Bootstrap 5 CSS and Google Font -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* the background */
+        body {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.28), transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.22), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.18), transparent 50%),
+                linear-gradient(160deg, #120b1f 0%, #1b102e 55%, #120c1d 100%);
+            background-attachment: fixed;
+            color: #ece8f5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .showcase-nav {
+            background: rgba(18, 11, 31, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(216, 180, 254, 0.16);
+        }
+
+        .header-box {
+            padding: 40px 0 22px;
+        }
+
+        .page-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #d8b4fe;
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            border-radius: 999px;
+            padding: 4px 12px;
+            margin-bottom: 10px;
+        }
+
+        .accent {
+            color: #c084fc;
+        }
+
+        /* curved borders */
+        .info-card {
+            background: rgba(29, 18, 49, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(216, 180, 254, 0.2);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 14px 36px rgba(7, 3, 15, 0.4);
+            height: 100%;
+        }
+
+        /* the box that shows a strong border */
+        .quote-card {
+            background: rgba(17, 10, 30, 0.68);
+            border: 1px solid rgba(216, 180, 254, 0.2);
+            border-radius: 18px;
+            padding: 20px 22px;
+            color: #f3e8ff;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: rgba(17, 10, 30, 0.7);
+            border: 1px solid rgba(216, 180, 254, 0.25);
+            color: #e9d5ff;
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            margin: 3px 4px 3px 0;
+        }
+
+        .btn-nav-step {
+            background: transparent;
+            color: #e9d5ff;
+            font-weight: 600;
+            border: 1px solid rgba(216, 180, 254, 0.35);
+            border-radius: 14px;
+            padding: 9px 16px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-nav-step:hover {
+            background: rgba(168, 85, 247, 0.18);
+            border-color: #c084fc;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <!--nav bar for everything  -->
+    <nav class="navbar navbar-expand-lg navbar-dark showcase-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Showcase <span class="accent">2026</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">1. Homepage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="checker.html">2. Element Checker</a></li>
+                    <li class="nav-item"><a class="nav-link" href="club.html">3. School Club Members</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="creator.html">4. Meet the Creator</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main creator profile  -->
+    <main class="container pb-5">
+        <div class="header-box">
+            <span class="page-tag">Page 4 of 4 • Creator Profile</span>
+            <h1 class="fw-bold display-5">Meet the <span class="accent">Creator.</span></h1>
+            <p class="text-light opacity-75 mb-0">
+                Hello and good day everyone, I am Bhavik Aku from 10 - Ruby
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Interests and hobbies section -->
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h2 class="h5 fw-bold accent mb-3">Interests &amp; Hobbies</h2>
+                    <p class="mb-3">
+                        My hobbies include playing volleyball, teasing people, studying, and playing video games
+                    </p>
+                    <div>
+                        <span class="tag-pill">Volleyball</span>
+                        <span class="tag-pill">Teasing</span>
+                        <span class="tag-pill">Gaming</span>
+                        <span class="tag-pill">Studying</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dreams and goals section -->
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h2 class="h5 fw-bold accent mb-3">Dreams &amp; Goals</h2>
+                    <p class="mb-0">
+                        I aspire to become somone with great grades while having an positive image in front of other people; additionally, I would like to become an dentist
+                    </p>
+                </div>
+            </div>
+
+            <!-- Favorite quote section -->
+            <div class="col-12">
+                <div class="info-card">
+                    <h2 class="h5 fw-bold accent mb-3">Favorite Quote</h2>
+                    <div class="quote-card">
+                        <p class="fst-italic fs-5 mb-1">"le souvenir d'une certaine image n'est que le regret d'un certain instant"</p>
+                        <small class="text-light opacity-75">— Marcel Proust</small>
+                    </div>
+
+                    <!-- nav buttons to go back or to homepage -->
+                    <div class="d-flex flex-wrap justify-content-between gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
+                        <a href="club.html" class="btn-nav-step">← Previous: School Club Members</a>
+                        <a href="index.html" class="btn-nav-step">Back to Homepage →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JavaScript bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

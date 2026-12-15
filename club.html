@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding and responsive viewport setup -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q2 Showcase - School Club Members (Drill 2)</title>
+
+    <!-- Bootstrap 5 CSS, Google Font, and PyScript -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        /*the background for all the pages  */
+        body {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.28), transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.22), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.18), transparent 50%),
+                linear-gradient(160deg, #120b1f 0%, #1b102e 55%, #120c1d 100%);
+            background-attachment: fixed;
+            color: #ece8f5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .showcase-nav {
+            background: rgba(18, 11, 31, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(216, 180, 254, 0.16);
+        }
+
+        /*curved container */
+        .showcase-box {
+            background: rgba(29, 18, 49, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(216, 180, 254, 0.2);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 14px 36px rgba(7, 3, 15, 0.45);
+            height: 100%;
+        }
+
+        .page-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #d8b4fe;
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            border-radius: 999px;
+            padding: 4px 12px;
+            margin-bottom: 12px;
+        }
+
+        .title-accent {
+            color: #c084fc;
+        }
+
+        .form-control {
+            background: rgba(15, 9, 27, 0.82);
+            color: #ffffff;
+            border: 1px solid rgba(216, 180, 254, 0.22);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+        }
+
+        .form-control:focus {
+            background: rgba(15, 9, 27, 0.95);
+            color: #ffffff;
+            border-color: #c084fc;
+            box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.18);
+        }
+
+        .form-control::placeholder {
+            color: #9c8fb8;
+        }
+
+        .btn-showcase {
+            background: #a855f7;
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            padding: 11px 18px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-showcase:hover {
+            background: #9333ea;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-nav-step {
+            background: transparent;
+            color: #e9d5ff;
+            font-weight: 600;
+            border: 1px solid rgba(216, 180, 254, 0.35);
+            border-radius: 14px;
+            padding: 9px 16px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-nav-step:hover {
+            background: rgba(168, 85, 247, 0.18);
+            border-color: #c084fc;
+            color: #ffffff;
+        }
+
+        #results {
+            color: #f3e8ff;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+            background: rgba(17, 10, 30, 0.55);
+            border: 1px solid rgba(216, 180, 254, 0.14);
+            border-radius: 18px;
+            padding: 16px 20px;
+        }
+
+        /*summary for all the counts */
+        .member-summary {
+            background: rgba(17, 10, 30, 0.72);
+            border: 1px solid rgba(216, 180, 254, 0.22);
+            color: #e9d5ff;
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-top: 18px;
+        }
+
+        #total {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #c084fc;
+        }
+    </style>
+</head>
+<body>
+    <!-- nav bar for every page -->
+    <nav class="navbar navbar-expand-lg navbar-dark showcase-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Showcase <span class="title-accent">2026</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">1. Homepage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="checker.html">2. Element Checker</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="club.html">3. School Club Members</a></li>
+                    <li class="nav-item"><a class="nav-link" href="creator.html">4. Meet the Creator</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main directory layout -->
+    <main class="container py-5">
+        <div class="mb-4">
+            <span class="page-tag">Page 3 of 4 • Drill 2</span>
+            <h1 class="fw-bold display-6 mb-1">School Club <span class="title-accent">Members.</span></h1>
+            <p class="text-light opacity-75 mb-0">
+                Combined artist roster across grade levels using Python set union.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left panel: gives them the option to add a new artist -->
+            <div class="col-lg-4">
+                <div class="showcase-box">
+                    <h2 class="h5 fw-bold title-accent mb-3">Add New Artist</h2>
+
+                    <input id="first_name" class="form-control" placeholder="First name">
+                    <input id="last_name" class="form-control" placeholder="Last name">
+
+                    <!-- Button connected to add_artist() in club.py -->
+                    <button class="btn btn-showcase w-100 mt-1" py-click="add_artist">
+                        Add Artist +
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right panel: Full sorted member list and total count -->
+            <div class="col-lg-8">
+                <div class="showcase-box">
+                    <h2 class="h5 fw-bold title-accent mb-3">All Artists</h2>
+                    <div id="results">Loading...</div>
+
+                    <div class="member-summary d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold">Total Members</span>
+                        <span id="total">0</span>
+                    </div>
+
+                    <!-- the button for next or back page-->
+                    <div class="d-flex flex-wrap justify-content-between gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
+                        <a href="checker.html" class="btn-nav-step">← Previous: Element Checker</a>
+                        <a href="creator.html" class="btn-nav-step">Next: Meet the Creator →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap bundle and external Python file for Drill 2 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="py" src="club.py"></script>
+</body>
+</html>
